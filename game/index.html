@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Court — a duel card game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="table">
+    <header id="topbar">
+      <div id="game-title">EMBER COURT</div>
+      <div id="turn-label">Turn 1</div>
+      <div id="score-label">Score 0 · Best 0</div>
+    </header>
+
+    <section id="rival-area" aria-label="Rival">
+      <div id="rival-avatar" aria-hidden="true">🦊</div>
+      <div id="rival-info">
+        <div id="rival-name">Vex, the Cinder Fox</div>
+        <div class="hp-row">
+          <div class="hp-bar"><div id="rival-hp-fill" class="hp-fill"></div><span id="rival-hp-text" class="hp-text"></span></div>
+          <span id="rival-shield" class="shield-badge"></span>
+        </div>
+        <div id="rival-intent" class="intent">Vex plans: …</div>
+      </div>
+      <div id="rival-hand" aria-label="Rival hand"></div>
+    </section>
+
+    <section id="mid">
+      <div id="log" aria-live="polite"></div>
+      <div id="combo-hint">Play two cards of one suit in a turn for a combo boon.</div>
+    </section>
+
+    <section id="player-area" aria-label="Player">
+      <div id="player-info">
+        <div id="player-name">You, Ember Warden</div>
+        <div class="hp-row">
+          <div class="hp-bar"><div id="player-hp-fill" class="hp-fill"></div><span id="player-hp-text" class="hp-text"></span></div>
+          <span id="player-shield" class="shield-badge"></span>
+        </div>
+        <div id="energy-row"><span class="energy-label">Energy</span><span id="energy-pips"></span></div>
+        <div id="piles">Deck <b id="deck-count">0</b> · Discard <b id="discard-count">0</b></div>
+      </div>
+      <button id="end-turn" type="button">End Turn ⏎</button>
+    </section>
+
+    <section id="hand" aria-label="Your hand"></section>
+
+    <footer id="help">Click a card to play it · Keys 1–8 play a card · Space ends your turn · M mutes sound</footer>
+
+    <div id="title-screen" class="overlay">
+      <div class="panel">
+        <h1>EMBER COURT</h1>
+        <p class="tagline">A duel of ember, tide, leaf and storm.</p>
+        <p>You face Vex, the Cinder Fox, at the Ember Court. Both of you hold 24 health.
+           Each turn you gain energy and draw two cards — spend it on attacks, shields,
+           healing and tricks. Play two cards of one suit in a turn and its combo boon fires.
+           Vex shows its intent, so you can read the next blow and answer it.</p>
+        <p class="suits-line">
+          <span class="suit-chip ember">▲ Ember — damage</span>
+          <span class="suit-chip tide">● Tide — shield &amp; draw</span>
+          <span class="suit-chip leaf">◆ Leaf — heal</span>
+          <span class="suit-chip storm">✦ Storm — disruption</span>
+        </p>
+        <p class="prompt">Press Space or click to begin</p>
+      </div>
+    </div>
+
+    <div id="end-screen" class="overlay hidden">
+      <div class="panel">
+        <h1 id="end-title">Victory</h1>
+        <p id="end-lines" class="tagline"></p>
+        <p id="end-score" class="score-line"></p>
+        <p class="prompt">Press Space or click to duel again</p>
+      </div>
+    </div>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
